@@ -166,10 +166,11 @@ Exported by the owner from each "not indexed" reason (data dated 2026-11-22). Cl
 - Every post now ends with "Related posts": up to 3 posts sharing a tag, then the nearest posts in date in the same category. Every post is linked from 1 to 6 other posts.
 
 **To do (owner, or Claude in the Search Console session):** request indexing for the 25 unindexed posts, about 10 a day:
-- [ ] Day 1: `/burning-with-desire/`, `/carmen-herrera/`, `/remembering-carmen-herrera-whitney-museum/`, `/brooklyn-rail-carmen-herrera/`, `/tatiana-arocha-and-carolina-rubio-macwright-duet-of-displacement/`, `/hybrid-topographies-encounters-latin-america/`, `/impending-beauty-resilience-and-resignification-in-tatiana-arochas-forests-of-the-mind/`, `/ifa-latam-2022/`, `/parcharte/`, `/contact/`
+- [x] Day 1 (owner, 2026-11-28): `/burning-with-desire/`, `/carmen-herrera/`, `/remembering-carmen-herrera-whitney-museum/`, `/brooklyn-rail-carmen-herrera/`, `/tatiana-arocha-and-carolina-rubio-macwright-duet-of-displacement/`, `/hybrid-topographies-encounters-latin-america/`, `/impending-beauty-resilience-and-resignification-in-tatiana-arochas-forests-of-the-mind/`, `/ifa-latam-2022/`, `/parcharte/`, `/contact/`
 - [ ] Day 2: `/fanny-sanin/`, `/memory-leaks/`, `/taking-aim/`, `/rituals-of-chaos/`, `/photographic-treasures/`, `/luis-roldan/`, `/denise-schatz/`, `/bruno-miguel/`
 - [ ] Day 3: `/black-milk/`, `/el-museo-del-barrio-celebrates-carmen-herrera-105-birthday/`, `/geometric-abstract-works/`, `/mauricio-ianes-artnexus/`, `/rosemberg-sandoval-artforum/`, `/sp-arte/`, `/spring-2020-international-artists-in-residence-talk/`, `/works-on-paper/`
-- [ ] After this is deployed, resubmit `sitemap.xml` in Search Console so Google reads the shorter list.
+- [x] After this is deployed, resubmit `sitemap.xml` in Search Console so Google reads the shorter list.
+  - Done by the owner, 2026-11-28, after pull request #30 deployed. Checked by Claude before the resubmission: the live sitemap is valid XML with 48 URLs (home, 38 posts, About, Contact, 4 categories, 3 tag pages). Each returns 200 to Googlebot, has no `noindex`, and its canonical is its own URL.
 
 **If a 404 shows up for a URL that matters:** send Claude the URL. It can be added as an alias in the matching page's front matter, or as a redirect page, in a small pull request.
 
@@ -193,5 +194,6 @@ Exported by the owner from each "not indexed" reason (data dated 2026-11-22). Cl
 
 **Open, for the owner:**
 - the four weekly coverage checks, starting 2026-11-19.
+- indexing requests for Day 2 and Day 3 (see "Coverage drill-down, 2026-11-28"), from 2026-11-29.
 
 **Breadcrumbs:** added in pull request #9. The Rich Results Test passes on a post, a page and an archive (see 3).
