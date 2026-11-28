@@ -22,10 +22,22 @@ googleAnalytics = "G-ZR270JS8ZG"
   # Robots directive WordPress sent on indexable pages.
   robots = "max-image-preview:large"
   formspree = "https://formspree.io/f/xdegodvq"
+  # Tag archives with fewer posts get "noindex, follow" and stay out of the sitemap (_partials/thin-term.html).
+  minTagPosts = 2
 
 [taxonomies]
   category = "categories"
   tag = "tags"
+
+# "Related posts" under each post (_partials/related.html): posts sharing a tag come
+# first; the partial then fills up with neighbours in the same category.
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
 
 # Same URLs as WordPress: /<slug>/, /category/<slug>/, /tag/<slug>/
 [permalinks.page]

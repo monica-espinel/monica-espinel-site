@@ -18,4 +18,5 @@
   </div>
   {{ with .GetTerms "tags" }}<div class="section-inner" data-pagefind-ignore><div class="post-tags">{{ partial "icons.html" "tag" }}<span class="screen-reader-text">Tags</span><span class="meta-text">{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}" rel="tag">{{ $t.LinkTitle }}</a>{{ end }}</span></div></div>{{ end }}
 </article>
+{{ if eq .Section "posts" }}{{ partial "related.html" . }}{{ end }}
 {{ end }}

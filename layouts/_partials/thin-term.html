@@ -1,0 +1,10 @@
+{{- /* True for a tag archive with fewer than site.Params.minTagPosts posts (default 2).
+       Such a page only repeats one post's summary: it gets "noindex, follow" (seo.html)
+       and is left out of sitemap.xml, but still renders, so old links keep working.
+       Decided 2026-11-28 from the Search Console coverage drill-down: Google had skipped
+       28 of the 31 one-post tag pages. Categories are never thin. */ -}}
+{{- $thin := false -}}
+{{- if and (eq .Kind "term") (eq .Data.Plural "tags") -}}
+  {{- $thin = lt (len .Pages) (site.Params.minTagPosts | default 2) -}}
+{{- end -}}
+{{- return $thin -}}

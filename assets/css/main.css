@@ -218,6 +218,13 @@ main { display: block; }
 .singular .post-tags { margin-top: 5rem; }
 .singular .post { padding-bottom: 6rem; }
 
+/* Related posts under a post (_partials/related.html) */
+.related-posts { border-top: 0.1rem solid var(--border); margin: 0 auto 6rem; max-width: 58rem; padding-top: 3rem; }
+.related-title { font-size: 2rem; margin: 0 0 1.5rem; }
+.related-posts ul { list-style: none; margin: 0; padding: 0; }
+.related-posts li { margin: 0 0 1.2rem; }
+.related-posts time { color: var(--secondary); display: block; font-size: 1.4rem; }
+
 /* Separator between posts: Twenty Twenty's line with a gap and two slashes */
 hr.styled-separator {
   background: linear-gradient(to left, currentColor calc(50% - 16px), transparent calc(50% - 16px), transparent calc(50% + 16px), currentColor calc(50% + 16px));
