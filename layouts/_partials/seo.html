@@ -16,7 +16,7 @@
 <title>{{ $title }}</title>
 {{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
 {{ if not $is404 }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
-<meta name="robots" content="{{ if or .Params.noindex $is404 }}noindex, follow{{ else }}{{ site.Params.robots }}{{ end }}">
+<meta name="robots" content="{{ if or .Params.noindex $is404 (partial "thin-term.html" .) }}noindex, follow{{ else }}{{ site.Params.robots }}{{ end }}">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:type" content="{{ $type }}">

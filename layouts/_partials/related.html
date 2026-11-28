@@ -1,0 +1,35 @@
+{{- /* "Related posts" under a post, for internal links between posts (up to 3):
+       1. posts sharing a tag, most shared tags first (hugo.toml [related]);
+       2. then the posts nearest in date in the post's first category (previous, next,
+          then the next pair out), so every post gets linked, not only the newest ones.
+       Outside the Pagefind body, so search results don't pick it up. */ -}}
+{{- $max := 3 -}}
+{{- $out := slice -}}
+{{- range site.RegularPages.Related . -}}
+  {{- if lt (len $out) $max }}{{ $out = $out | append . }}{{ end -}}
+{{- end -}}
+{{- with index (.GetTerms "categories") 0 -}}
+  {{- $list := .Pages.ByDate.Reverse -}}
+  {{- $pos := -1 -}}
+  {{- range $i, $p := $list }}{{ if eq $p $ }}{{ $pos = $i }}{{ end }}{{ end -}}
+  {{- if ge $pos 0 -}}
+    {{- range $d := seq 1 (len $list) -}}
+      {{- range $j := slice (sub $pos $d) (add $pos $d) -}}
+        {{- if and (lt (len $out) $max) (ge $j 0) (lt $j (len $list)) -}}
+          {{- $c := index $list $j -}}
+          {{- if not (in $out $c) }}{{ $out = $out | append $c }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $out }}
+<aside class="related-posts section-inner thin" aria-labelledby="related-title" data-pagefind-ignore>
+  <h2 id="related-title" class="related-title">Related posts</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end }}

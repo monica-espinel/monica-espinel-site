@@ -140,12 +140,36 @@ Check **Indexing → Pages** once a week. Expect old WordPress URLs to move to "
 | Week of | Indexed | Not indexed | New 404s? | Notes |
 |---|---|---|---|---|
 | 2026-11-12 (baseline) | 24 | 53 | n/a | Data dated 2026-11-08, still WordPress. Not indexed: 403 forbidden 32, discovered not indexed 9, crawled not indexed 6, noindex 3, page with redirect 3 |
-| 2026-11-19 | | | | |
-| 2026-11-26 | | | | |
+| 2026-11-19 | | | | Not checked that week |
+| 2026-11-26 | 27 | 64 | No | Data dated 2026-11-22, exported 2026-11-28. Not indexed: 403 forbidden 30, discovered not indexed 22, crawled not indexed 6, noindex 3, page with redirect 3. See "Coverage drill-down, 2026-11-28" below |
 | 2026-12-03 | | | | |
 | 2026-12-10 | | | | |
 
 **403 validation:** started by the owner on 2026-11-14 for the 32 "Blocked due to access forbidden (403)" URLs (last crawled in July, on WordPress). Claude checked the 7 visible examples on the live site the same day, with a Googlebot user agent: all return 200, including the Carmen Herrera chronology PDF.
+
+### Coverage drill-down, 2026-11-28
+
+Exported by the owner from each "not indexed" reason (data dated 2026-11-22). Claude requested all 64 URLs from the live site with a Googlebot user agent: all return 200, except the 3 `http`/`www` variants, which redirect (301) to `https://monicaespinel.com/` as intended. No page is broken.
+
+| Reason | URLs | What they are |
+|---|---|---|
+| Blocked due to access forbidden (403) | 30 | Last crawled July 2026, on WordPress: 15 posts, `/contact/`, 12 tag pages, 2 PDFs (the Carmen Herrera chronology, listed twice with two spellings of the en dash, and the Hybrid Topographies catalogue). The validation started on 2026-11-14 clears them as Google recrawls. |
+| Discovered, currently not indexed | 22 | Never crawled: 9 posts and 13 tag pages. |
+| Crawled, currently not indexed | 6 | `/index.xml` (the RSS feed, which Google normally doesn't index), `/bruno-miguel/` (July, WordPress), 4 one-post tag pages. |
+| Page with redirect | 3 | `http://`, `http://www.`, `https://www.` home: correct. |
+| Excluded by noindex | 3 | `/author/simon-letort/`, `/author/monica-espinel/`, `/page/2/`, last crawled 2024: now redirect pages, correct. |
+
+**Indexed:** 13 of the 38 posts, `/`, `/about/`, the 4 categories and 6 of the 34 tag pages.
+
+**Changes made from this (pull request "Search: noindex one-post tag pages, add related posts"):**
+- 31 of the 34 tag pages list a single post, and Google had skipped 28 of them. Tag pages with fewer than 2 posts now have `noindex, follow` and are left out of `sitemap.xml` (79 → 48 URLs). They still render, so old links keep working. The threshold is `minTagPosts` in `hugo.toml`.
+- Every post now ends with "Related posts": up to 3 posts sharing a tag, then the nearest posts in date in the same category. Every post is linked from 1 to 6 other posts.
+
+**To do (owner, or Claude in the Search Console session):** request indexing for the 25 unindexed posts, about 10 a day:
+- [ ] Day 1: `/burning-with-desire/`, `/carmen-herrera/`, `/remembering-carmen-herrera-whitney-museum/`, `/brooklyn-rail-carmen-herrera/`, `/tatiana-arocha-and-carolina-rubio-macwright-duet-of-displacement/`, `/hybrid-topographies-encounters-latin-america/`, `/impending-beauty-resilience-and-resignification-in-tatiana-arochas-forests-of-the-mind/`, `/ifa-latam-2022/`, `/parcharte/`, `/contact/`
+- [ ] Day 2: `/fanny-sanin/`, `/memory-leaks/`, `/taking-aim/`, `/rituals-of-chaos/`, `/photographic-treasures/`, `/luis-roldan/`, `/denise-schatz/`, `/bruno-miguel/`
+- [ ] Day 3: `/black-milk/`, `/el-museo-del-barrio-celebrates-carmen-herrera-105-birthday/`, `/geometric-abstract-works/`, `/mauricio-ianes-artnexus/`, `/rosemberg-sandoval-artforum/`, `/sp-arte/`, `/spring-2020-international-artists-in-residence-talk/`, `/works-on-paper/`
+- [ ] After this is deployed, resubmit `sitemap.xml` in Search Console so Google reads the shorter list.
 
 **If a 404 shows up for a URL that matters:** send Claude the URL. It can be added as an alias in the matching page's front matter, or as a redirect page, in a small pull request.
 
