@@ -85,7 +85,8 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     steps:
-      # Only scripts/ (for the link check). Runs first: checkout empties the workspace.
+      # Only scripts/ (for the link check) and the root files, which sparse checkout always includes
+      # (package.json and package-lock.json, for Pagefind). Runs first: checkout empties the workspace.
       - name: Check out the scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -103,10 +104,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Build the search index into public/pagefind/
-        run: npx --yes pagefind@latest --site public
+      # The exact version and checksums are in package-lock.json. Dependabot proposes updates.
+      - name: Install Pagefind
+        run: npm ci --ignore-scripts
 
-      # pagefind@latest is unpinned (as the brief asks), so check its output is still what
+      - name: Build the search index into public/pagefind/
+        run: npx --no-install pagefind --site public
+
+      # So that a Pagefind update can't break search unnoticed: check its output is still what
       # layouts/search.html loads, and that it indexed every page the build marked for search
       # (posts and pages carry data-pagefind-body), however many there are.
       - name: Check the search index

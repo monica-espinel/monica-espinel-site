@@ -1,0 +1,52 @@
+# Security checks, on every pull request and on main. The site's own build and checks are in pages.yml.
+name: Security checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  private-files:
+    name: No private files
+    runs-on: ubuntu-24.04
+    steps:
+      # Full history but no file contents (only scripts/ and the root files are downloaded):
+      # the check needs the names of the files in each commit, not the 177 MB of uploads.
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: scripts
+
+      # On a pull request, HEAD is the merge into main and HEAD^1 is main, so this covers every
+      # commit of the pull request.
+      - name: Check for private files
+        run: python3 -I scripts/check_private_files.py --since HEAD^1
+
+  workflows:
+    name: Workflow security (zizmor)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+
+      # Each release of the action carries its own zizmor version and checksum, so the SHA pins both.
+      - name: Check the workflows and the Dependabot settings
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          annotations: true

@@ -91,7 +91,7 @@ Create `.github/workflows/pages.yml` with three jobs in order: build with Hugo, 
 
 - Trigger on push to `main`.
 - Hugo version `0.164.0`, extended build.
-- After `hugo --minify`, run `npx --yes pagefind@latest --site public`.
+- After `hugo --minify`, run `npm ci --ignore-scripts`, then `npx --no-install pagefind --site public`. Pagefind is pinned in `package.json` and `package-lock.json`, and Dependabot updates it (changed from `pagefind@latest` in December 2026, so that a bad release can't go straight to the live site).
 - Upload `public/` with `actions/upload-pages-artifact`.
 - Add `static/CNAME` containing `monicaespinel.com`.
 - Repository setting: Pages source is GitHub Actions.
@@ -138,6 +138,6 @@ If the new site has a serious problem, the owner points the A records back to th
 - Commit in small steps, one per phase.
 - Never commit secrets. The Formspree endpoint and GA4 ID are public and can be committed.
 - Uploads: `source/wp-content/uploads/` is committed. If that folder is missing, stop and ask.
-- The WordPress export is never committed (see Source material). Before committing, check that `git status` shows no `source/*.xml`.
+- The WordPress export is never committed (see Source material). Before committing, check that `git status` shows no `source/*.xml`. CI also fails on any gitignored file (`scripts/check_private_files.py`).
 - If something in the export is ambiguous, leave a `TODO:` comment in the file and list it in the final report. Don't invent content.
 - Report at the end of each phase: what was done, what the acceptance check showed, and open questions.

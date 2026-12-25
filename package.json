@@ -1,0 +1,8 @@
+{
+  "name": "monica-espinel-site",
+  "private": true,
+  "description": "Build tools for monicaespinel.com. Only Pagefind, pinned here so that Dependabot can update it.",
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  }
+}

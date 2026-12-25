@@ -131,7 +131,7 @@ def main(argv):
     home = (public / "index.html").read_text(encoding="utf-8", errors="replace")
     if "livereload.js" in home or "localhost:1313" in home:
         sys.exit(f"{public}/ is a `hugo server` build (live reload, localhost links). Rebuild it with\n"
-                 "  rm -rf public && hugo --minify --gc && npx --yes pagefind@latest --site public\n"
+                 "  rm -rf public && hugo --minify --gc && npm ci --ignore-scripts && npx pagefind --site public\n"
                  "and run this again.")
 
     pages = {f: parse(f) for f in public.rglob("*.html")}
