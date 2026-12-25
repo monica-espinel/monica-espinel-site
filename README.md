@@ -185,8 +185,14 @@ python3 -I scripts/check_urls.py --strict public/ migration/url-inventory.csv
 4. The search index:
 
 ```bash
-npx --yes pagefind@latest --site public
+npm ci --ignore-scripts
 ```
+
+```bash
+npx pagefind --site public
+```
+
+The Pagefind version is pinned in `package.json` and `package-lock.json`.
 
 CI also checks that Pagefind wrote `pagefind-ui.js` and `pagefind-ui.css`, and that it indexed every page the build marked for search (posts and pages, which carry `data-pagefind-body`).
 
@@ -214,7 +220,8 @@ python3 -I scripts/check_live.py
 - **Analytics:** GA4 (`G-ZR270JS8ZG`), counted only on `monicaespinel.com` and its subdomains. On any other host, such as a local preview, the page sets Google's opt-out flag. Don't point a subdomain at a test build: its visits would be counted.
 - **Search Console:** verified through a DNS `TXT` record. Keep the `google-site-verification` and `_github-pages-challenge-monica-espinel` `TXT` records.
 - **Contact form:** Formspree, endpoint `https://formspree.io/f/xdegodvq`. No email address is published on the site.
-- **Dependencies:** the workflow's actions are pinned to commit SHAs. Dependabot (`.github/dependabot.yml`) opens a monthly PR when they need updating.
+- **Dependencies:** the workflow's actions are pinned to commit SHAs. Pagefind is pinned in `package-lock.json`. Dependabot (`.github/dependabot.yml`) checks both weekly and opens a PR when a release is at least 7 days old. Hugo is updated by hand (`HUGO_VERSION` and `HUGO_SHA256` in `pages.yml`).
+- **Security checks:** [`.github/workflows/checks.yml`](.github/workflows/checks.yml) runs on every pull request. It fails if a commit adds a private file (anything in `.gitignore`, such as the WordPress export), or if zizmor finds a security problem in the workflows. To run the first check before pushing: `python3 -I scripts/check_private_files.py --since origin/main`.
 
 ## Working rules
 

@@ -1,10 +1,23 @@
-# Keeps the commit-SHA pins in .github/workflows/pages.yml current: a monthly PR per update.
+# Weekly version updates, one pull request per group. Each waits 7 days after a release, so that a
+# bad or compromised one is likely to be caught first (security updates don't wait).
+# Hugo isn't covered: Dependabot can't read HUGO_VERSION in pages.yml.
 version: 2
 updates:
+  # The commit-SHA pins in .github/workflows/
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
+
+  # Pagefind, in package.json and package-lock.json
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
